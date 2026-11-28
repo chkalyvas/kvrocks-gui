@@ -7,7 +7,7 @@ const DISTINCT_LIMIT = 10; // a key segment with this many sibling values become
 
 // A segment that looks like an identifier becomes a wildcard, keeping a textual prefix:
 // cve-2026-1234 -> cve-*, CWE-79 -> CWE-*, 2026-05 -> *, a UUID -> *
-function idSegment(s) {
+export function idSegment(s) {
   if (/^\d+$/.test(s) || /^\d{4}(-\d{2}){0,2}$/.test(s)) return '*';
   if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)) return '*';
   if (/\d/.test(s)) {
@@ -23,7 +23,7 @@ function idSegment(s) {
 // collapses even for vendors with a single product. Id prefixes (cve-*) and protected keys
 // (matching the preset's index pattern) stay as they are.
 const RARE = 3;
-function collapse(segs, protectedRows) {
+export function collapse(segs, protectedRows) {
   const keep = (s, i, k) => s[i].endsWith('*') || protectedRows[k];
   // ids without digits (cisco-sa-ise-inf-disc-lfwvccu): many values sharing a "word-" prefix
   const prefixes = new Map();

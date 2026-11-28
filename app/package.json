@@ -13,6 +13,7 @@
     "build:theme:light": "sass theme/build-light.scss static/theme/light/index.css --style=compressed --no-source-map && cp node_modules/element-theme-chalk/lib/fonts/* static/theme/light/fonts/",
     "build:theme:dark": "sass theme/build-dark.scss static/theme/dark/index.css --style=compressed --no-source-map && cp node_modules/element-theme-chalk/lib/fonts/* static/theme/dark/fonts/",
     "lint:check": "eslint --ext js,vue src",
+    "test": "node --test test/*.test.mjs",
     "check:server": "node --check server/index.mjs && node --check server/keyStats.mjs && node --check server/redisFactory.mjs && node --check server/codec.mjs"
   },
   "dependencies": {
