@@ -1,13 +1,13 @@
 # Kvrocks GUI: build the Vue UI, then run the small Node server that serves it and
 # proxies Redis-protocol traffic to kvrocks.
-FROM node:22-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production KVGUI_HOST=0.0.0.0 KVGUI_PORT=8484
 COPY package.json ./
