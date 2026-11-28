@@ -39,7 +39,7 @@ jobs:
             org.opencontainers.image.description=Web GUI for Apache Kvrocks
             org.opencontainers.image.licenses=MIT
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: app
           platforms: linux/amd64,linux/arm64
